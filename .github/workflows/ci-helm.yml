@@ -572,7 +572,7 @@ jobs:
         run: |
           set -euo pipefail
           # renovate: datasource=github-releases depName=mikefarah/yq
-          YQ_VERSION="v4.44.2"
+          YQ_VERSION="v4.54.3"
           YQ_ASSET="yq_linux_amd64"
           BASE_URL="https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}"
           TMP_DIR="$(mktemp -d)"
