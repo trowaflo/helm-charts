@@ -82,11 +82,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.x"
-      - uses: helm/chart-testing-action@6ec842c01de15ebb84c8627d2744a0c2f2755c9f # v2.8.0
+      - uses: helm/chart-testing-action@720270857a28afd41e2426521a7801db09e9b510 # v2.9.0
       - name: List changed charts
         id: list-changed
         env:
@@ -194,7 +194,7 @@ jobs:
           egress-policy: block
           allowed-endpoints: ${{ env._HARDEN_DEFAULTS }} ${{ env._HARDEN_EXTRA }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
       - name: Cache Helm dependencies
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -228,7 +228,7 @@ jobs:
         if: always()
         # Image par digest : l'action déclare son image par tag (v2.23.0), que `uses:` d'une
         # action ne fige pas. Les défauts de son action.yml sont recopiés, `docker://` n'en applique aucun.
-        uses: docker://ghcr.io/enricomi/publish-unit-test-result-action:v2.23.0@sha256:9c5a81dbdc3bdc370fdb9c4e35a8ceb63cce8c880354d3db0d6e66f4197db55a
+        uses: docker://ghcr.io/enricomi/publish-unit-test-result-action:v2.26.0@sha256:671732b2744c97bfc8020a679e19f59e04ce9856c14c89fd41cf555da6233602
         with:
           github_token: ${{ github.token }}
           github_retries: "10"
@@ -300,7 +300,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.head_ref }}
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
       - name: Install semver
@@ -563,7 +563,7 @@ jobs:
           fetch-depth: 0
           # helm-bump sauté (Renovate) : pas de sortie, l'event fait foi.
           ref: ${{ needs.helm-bump.outputs.sha || github.event.pull_request.head.sha }}
-      - uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+      - uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
       - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
@@ -654,7 +654,7 @@ jobs:
           echo "packaged=$packaged_charts" >> "$GITHUB_OUTPUT"
       - name: Upload artifacts
         if: steps.package.outputs.packaged != ''
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: helm-charts-pr-${{ github.event.pull_request.number }}
           path: /tmp/pr-artifacts/*.tgz
