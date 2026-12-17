@@ -1,6 +1,6 @@
 # kgateway-platform
 
-![Version: 1.3.0](https://img.shields.io/badge/Version-1.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 1.4.0](https://img.shields.io/badge/Version-1.4.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Helm chart for configuring the kgateway platform using the Kubernetes Gateway API
 with support for multiple gateways, HTTP(S) routing, and TLS certificate integration.
@@ -21,7 +21,7 @@ with support for multiple gateways, HTTP(S) routing, and TLS certificate integra
 
 | Repository | Name | Version |
 |------------|------|---------|
-| oci://cr.kgateway.dev/kgateway-dev/charts | kgateway(kgateway) | v2.2.2 |
+| oci://cr.kgateway.dev/kgateway-dev/charts | kgateway(kgateway) | v2.5.3 |
 
 ## Values
 
