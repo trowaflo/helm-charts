@@ -10,6 +10,12 @@
     {{- if and (not $hostnames) $.Values.dnsSuffix }}
       {{- $hostnames = list (printf "%s.%s" $key $.Values.dnsSuffix) }}
     {{- end }}
+    {{- /* Argo CD copies link annotations to the Application status, where an admission policy reads
+         which app serves a hostname. Set last: a route annotation must not hide one. */}}
+    {{- $annotations := deepCopy ($cfg.annotations | default dict) }}
+    {{- range $index, $hostname := $hostnames }}
+      {{- $_ := set $annotations (printf "link.argocd.argoproj.io/hostname-%d" $index) (printf "https://%s" $hostname) }}
+    {{- end }}
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -18,7 +24,7 @@ metadata:
   namespace: {{ $routeNamespace }}
   labels:
     {{- include "kgateway-routing.resourceLabels" (dict "root" $ "extra" $cfg.labels) | nindent 4 }}
-  {{- with $cfg.annotations }}
+  {{- with $annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
   {{- end }}

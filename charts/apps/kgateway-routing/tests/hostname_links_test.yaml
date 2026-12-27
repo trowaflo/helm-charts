@@ -1,0 +1,61 @@
+suite: test Argo CD links to the served hostnames
+templates:
+  - httproute.yaml
+set:
+  routes:
+    test:
+      enabled: true
+      hostnames:
+        - one.example.com
+        - two.example.com
+      parentRefs:
+        - name: gateway
+      inCluster:
+        - name: test-svc
+          port: 80
+tests:
+  - it: should link every hostname
+    asserts:
+      - equal:
+          path: metadata.annotations
+          value:
+            link.argocd.argoproj.io/hostname-0: https://one.example.com
+            link.argocd.argoproj.io/hostname-1: https://two.example.com
+
+  - it: should link the hostname generated from dnsSuffix
+    set:
+      dnsSuffix: example.com
+      routes.test.hostnames: null
+    asserts:
+      - equal:
+          path: metadata.annotations
+          value:
+            link.argocd.argoproj.io/hostname-0: https://test.example.com
+
+  - it: should keep the annotations of the route
+    set:
+      routes.test.annotations:
+        example.com/owner: team
+    asserts:
+      - equal:
+          path: metadata.annotations["example.com/owner"]
+          value: team
+      - equal:
+          path: metadata.annotations["link.argocd.argoproj.io/hostname-0"]
+          value: https://one.example.com
+
+  - it: should not let a route annotation hide a served hostname
+    set:
+      routes.test.annotations:
+        link.argocd.argoproj.io/hostname-0: https://other.example.com
+    asserts:
+      - equal:
+          path: metadata.annotations["link.argocd.argoproj.io/hostname-0"]
+          value: https://one.example.com
+
+  - it: should not add annotations to a route without hostname
+    set:
+      routes.test.hostnames: null
+    asserts:
+      - notExists:
+          path: metadata.annotations
