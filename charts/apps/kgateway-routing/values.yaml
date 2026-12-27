@@ -22,8 +22,6 @@ defaultForwardAuth: {}
 
 # -- HTTP routes configuration. Define multiple routes by adding entries with any key name.
 # Each route can target either in-cluster Services or out-of-cluster Backends.
-# Every hostname gets a `link.argocd.argoproj.io/hostname-<n>` annotation: Argo CD shows it as a link
-# and lists it in the Application status.
 #
 # **Simplified in-cluster Service routing with auto-generated hostname:**
 # ```yaml
