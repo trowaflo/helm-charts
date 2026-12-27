@@ -61,6 +61,7 @@ Snapshot tests (`matchSnapshot: {}`) validate full rendering coherence against d
 
 ## Key conventions
 
+- **Charts do not depend on the deployment tool.** A chart installs the same way with `helm install`, Argo CD or Flux. Templates and default values carry no annotation, label or behaviour specific to one of them. When a tool needs something, the chart exposes a generic value, empty by default, and the deploying repository fills it. Model: `networkPolicy.baselineAnnotations` in `network-policy`, where the Argo CD sync wave is only an example in a comment.
 - **2-space indentation** inside `{{- define ... -}}` template bodies.
 - `helm dependency update` is required before `helm template` or `helm unittest` on any chart with dependencies.
 - **kgateway-routing**: uses inline backend pattern (backends defined inside route config). Legacy separate `backends:` section kept for backwards compatibility only.
