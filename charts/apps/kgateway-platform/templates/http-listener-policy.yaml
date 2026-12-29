@@ -14,10 +14,10 @@
       {{- $policyName := include "kgateway-platform.httpListenerPolicyName" (dict "root" $ "key" $policyKey "config" $policy) -}}
       {{- $defaultUpgrades := list "websocket" -}}
       {{- $upgrades := default $defaultUpgrades $policy.enabledUpgrades }}
-{{- if $.Capabilities.APIVersions.Has "gateway.kgateway.dev/v1alpha1/HTTPListenerPolicy" }}
+{{- if $.Capabilities.APIVersions.Has "gateway.kgateway.dev/v1alpha1/ListenerPolicy" }}
 ---
 apiVersion: gateway.kgateway.dev/v1alpha1
-kind: HTTPListenerPolicy
+kind: ListenerPolicy
 metadata:
   name: {{ $policyName }}
   namespace: {{ $namespace }}
@@ -26,13 +26,15 @@ spec:
     - group: gateway.networking.k8s.io
       kind: Gateway
       name: {{ $gatewayName }}
-  upgradeConfig:
-    enabledUpgrades:
-      {{- range $upgrade := $upgrades }}
-      - {{ $upgrade | quote }}
-      {{- end }}
+  default:
+    httpSettings:
+      upgradeConfig:
+        enabledUpgrades:
+          {{- range $upgrade := $upgrades }}
+          - {{ $upgrade | quote }}
+          {{- end }}
 {{- else }}
-{{- fail "kgateway HTTPListenerPolicy CRD not available; install CRDs or disable httpListenerPolicies.*.enabled" }}
+{{- fail "kgateway ListenerPolicy CRD not available; install CRDs or disable httpListenerPolicies.*.enabled" }}
 {{- end }}
     {{- end }}
   {{- end }}
