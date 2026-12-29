@@ -1066,6 +1066,36 @@ entries:
     version: 1.0.0
   kgateway-platform:
   - apiVersion: v2
+    created: "2026-12-29T20:09:04.882791231Z"
+    dependencies:
+    - alias: kgateway
+      condition: kgateway.enabled
+      name: kgateway
+      repository: oci://cr.kgateway.dev/kgateway-dev/charts
+      version: v2.5.3
+    description: Helm chart for configuring the kgateway platform using the Kubernetes
+      Gateway API with support for multiple gateways, HTTP(S) routing, and TLS certificate
+      integration.
+    digest: 65afa8c84b7d24480e1dc58e9884ab3a850a23681faeae2b32720d4d1e6812dc
+    keywords:
+    - kubernetes
+    - gateway
+    - kgateway
+    - networking
+    - tls
+    maintainers:
+    - email: trowa.flo@gmail.com
+      name: trowaflo
+    name: kgateway-platform
+    sources:
+    - https://github.com/kgateway-dev/kgateway
+    - https://docs.kgateway.dev/
+    - https://github.com/trowaflo/helm-charts
+    type: application
+    urls:
+    - https://github.com/trowaflo/helm-charts/releases/download/kgateway-platform-1.4.0/kgateway-platform-1.4.0.tgz
+    version: 1.4.0
+  - apiVersion: v2
     created: "2026-05-11T21:14:13.143502902Z"
     dependencies:
     - alias: kgateway
@@ -2041,4 +2071,4 @@ entries:
     urls:
     - https://github.com/trowaflo/helm-charts/releases/download/persistent-volume-0.1.0/persistent-volume-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-22T21:15:16.872092899Z"
+generated: "2026-12-29T20:09:04.88296781Z"
