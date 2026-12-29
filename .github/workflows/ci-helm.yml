@@ -54,9 +54,11 @@ jobs:
       #   objects.githubusercontent.com:443 — GitHub release assets (helm-unittest, helm-docs)
       #   pypi.org:443 — pip index (chart-testing-action)
       #   quay.io:443 — chart-testing container (quay.io/helmpack/chart-testing)
+      #   raw.githubusercontent.com:443 — uv version manifest (setup-uv, via chart-testing-action)
       #   registry.npmjs.org:443 — npm packages (setup-node)
       #   rekor.sigstore.dev:443 — Sigstore transparency log (cosign verification)
       #   release-assets.githubusercontent.com:443 — GitHub release downloads
+      #   releases.astral.sh:443 — uv binary (setup-uv, via chart-testing-action)
       #   tuf-repo-cdn.sigstore.dev:443 — Sigstore TUF metadata (cosign verification)
       _HARDEN_DEFAULTS: >-
         agent.api.stepsecurity.io:443
@@ -69,9 +71,11 @@ jobs:
         objects.githubusercontent.com:443
         pypi.org:443
         quay.io:443
+        raw.githubusercontent.com:443
         registry.npmjs.org:443
         rekor.sigstore.dev:443
         release-assets.githubusercontent.com:443
+        releases.astral.sh:443
         tuf-repo-cdn.sigstore.dev:443
     steps:
       - name: Harden Runner
