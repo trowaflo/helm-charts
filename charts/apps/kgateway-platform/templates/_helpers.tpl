@@ -46,7 +46,7 @@ Takes a dict with keys: root (.), key (gateway key), config (gateway config)
 {{- end -}}
 
 {{/*
-Generate the name for an HTTPListenerPolicy resource.
+Generate the name for a ListenerPolicy resource.
 Takes a dict with keys: root (.), key (policy key), config (policy config)
 */}}
 {{- define "kgateway-platform.httpListenerPolicyName" -}}
