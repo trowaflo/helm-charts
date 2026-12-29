@@ -232,6 +232,8 @@ jobs:
         if: always()
         # Image par digest : l'action déclare son image par tag (v2.23.0), que `uses:` d'une
         # action ne fige pas. Les défauts de son action.yml sont recopiés, `docker://` n'en applique aucun.
+        # KICS lit `docker://…@sha256` comme non épinglé.
+        # kics-scan ignore-line
         uses: docker://ghcr.io/enricomi/publish-unit-test-result-action:v2.26.0@sha256:671732b2744c97bfc8020a679e19f59e04ce9856c14c89fd41cf555da6233602
         with:
           github_token: ${{ github.token }}
