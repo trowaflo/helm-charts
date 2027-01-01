@@ -432,7 +432,7 @@ jobs:
         run: |
           set -euo pipefail
           # renovate: datasource=github-releases depName=norwoodj/helm-docs
-          VERSION=1.14.2
+          VERSION=1.15.1
           ARCHIVE="helm-docs_${VERSION}_Linux_x86_64.tar.gz"
           BASE_URL="https://github.com/norwoodj/helm-docs/releases/download/v${VERSION}"
           cd /tmp
@@ -498,7 +498,7 @@ jobs:
         run: |
           set -euo pipefail
           # renovate: datasource=github-releases depName=norwoodj/helm-docs
-          VERSION=1.14.2
+          VERSION=1.15.1
           ARCHIVE="helm-docs_${VERSION}_Linux_x86_64.tar.gz"
           BASE_URL="https://github.com/norwoodj/helm-docs/releases/download/v${VERSION}"
           cd /tmp
